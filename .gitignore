@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/app.db
+
+# Storage
+backend/storage/
+backend/logs/*.log
+!backend/logs/.gitkeep
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Env
+.env
+backend/.env
+frontend/.vite/

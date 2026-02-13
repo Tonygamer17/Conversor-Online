@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: conversor-online-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - backend_storage:/app/storage
+    environment:
+      DATABASE_URL: sqlite:///./app.db
+      CORS_ORIGINS: '["http://localhost:5173"]'
+      MAX_FILE_SIZE_MB: 25
+      LOG_DIR: logs
+      LOG_LEVEL: INFO
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: conversor-online-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  backend_storage:
